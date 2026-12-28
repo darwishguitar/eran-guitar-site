@@ -238,11 +238,11 @@
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
       var src = AC.createMediaStreamSource(s), an = AC.createAnalyser(); an.fftSize = 16384; src.connect(an);
       MIC = { s: s, an: an, big: new Float32Array(16384), floor: .002, onset: 0, wait: false, t: 0 };
-      MIC.t = setInterval(micTick, 40); $('mic').disabled = false; $('mic').classList.add('on'); $('mic').textContent = '⏹ הפסק להקשיב';
+      MIC.t = setInterval(micTick, 40); $('mic').disabled = false; $('mic').classList.add('on'); $('mic').parentNode.classList.add('lis'); $('mic').textContent = '⏹ הפסק להקשיב';
       micSay('mid', 'מקשיב… בחר אקורד למעלה ונגן אותו על הגיטרה – אגיד לך מה לתקן');
     }).catch(function () { $('mic').disabled = false; micSay('bad', 'אין גישה למיקרופון – לאשר בסמל המנעול ליד הכתובת'); });
   }
-  function micStop() { if (!MIC) return; if (TUN) { TUN = false; $('tun').setAttribute('aria-pressed', false); $('tunbox').hidden = true; } clearInterval(MIC.t); MIC.s.getTracks().forEach(function (t) { t.stop(); }); MIC = null; $('mic').classList.remove('on'); $('mic').textContent = '🎤 נגן על הגיטרה שלך – האתר מקשיב'; micSay('', ''); heard = null; neck(); }
+  function micStop() { if (!MIC) return; if (TUN) { TUN = false; $('tun').setAttribute('aria-pressed', false); $('tunbox').hidden = true; } clearInterval(MIC.t); MIC.s.getTracks().forEach(function (t) { t.stop(); }); MIC = null; $('mic').classList.remove('on'); $('mic').parentNode.classList.remove('lis'); $('mic').textContent = '🎤 נגן על הגיטרה שלך – האתר מקשיב'; micSay('', ''); heard = null; neck(); }
   function micSay(cls, t) { var b = $('heard'); b.className = 'heard ' + cls; b.textContent = t; }
   function micTick() {
     var G = window.GuitarMic, m = MIC; if (!m) return; m.an.getFloatTimeDomainData(m.big);
