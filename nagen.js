@@ -99,24 +99,37 @@
   function neck() {
     var c = CH[st.cur], o = [];
     o.push('<svg viewBox="0 0 ' + W + ' ' + H + '" id="nsvg" role="img" aria-label="' + st.cur + ': ' + steps(true) + '"' + (st.lefty ? ' class="lefty"' : '') + '>');
-    o.push('<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2316"/><stop offset=".5" stop-color="#4b2e1c"/><stop offset="1" stop-color="#2c190f"/></linearGradient>' +
-      '<linearGradient id="fr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8a84"/><stop offset=".5" stop-color="#f2efe8"/><stop offset="1" stop-color="#8d8a84"/></linearGradient>' +
-      '<radialGradient id="hole" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#050505"/><stop offset=".8" stop-color="#d4af37"/><stop offset=".86" stop-color="#2a1a10"/><stop offset="1" stop-color="#2a1a10"/></radialGradient>' +
-      '<filter id="gl" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4"/></filter></defs>');
+    o.push('<defs>' +
+      '<linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f08"/><stop offset=".08" stop-color="#3b2214"/><stop offset=".5" stop-color="#4a2a18"/><stop offset=".92" stop-color="#341d11"/><stop offset="1" stop-color="#160b05"/></linearGradient>' +
+      '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.55" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0.55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
+      '<linearGradient id="fr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f6c66"/><stop offset=".35" stop-color="#e9e7e1"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#77746e"/></linearGradient>' +
+      '<linearGradient id="nut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc3a3"/><stop offset=".5" stop-color="#fbf5e4"/><stop offset="1" stop-color="#b9ad8d"/></linearGradient>' +
+      '<radialGradient id="pearl" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e6e2ef"/><stop offset=".75" stop-color="#cfe6e4"/><stop offset="1" stop-color="#a9a3b8"/></radialGradient>' +
+      '<linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset=".5" stop-color="#b8904c"/><stop offset="1" stop-color="#6e5225"/></linearGradient>' +
+      '<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd2d6"/><stop offset="1" stop-color="#7c8086"/></linearGradient>' +
+      '<radialGradient id="hole" cx=".5" cy=".5" r=".5"><stop offset=".70" stop-color="#030303"/><stop offset=".73" stop-color="#3b2a14"/><stop offset=".76" stop-color="#e2c27a"/><stop offset=".78" stop-color="#2a1a10"/><stop offset=".81" stop-color="#d4af37"/><stop offset=".84" stop-color="#1b120a"/><stop offset=".87" stop-color="#c49a4a"/><stop offset=".9" stop-color="#2a1a10"/><stop offset="1" stop-color="#2a1a10"/></radialGradient>' +
+      '<filter id="sh" x="-5%" y="-50%" width="110%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".6"/></filter>' +
+      '<filter id="gl" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>' +
+      '<style>.fing circle{filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}.fing .ring{fill:none;stroke:#f1d47a;stroke-width:3;opacity:.0;animation:ringp 1.8s ease-out infinite}@keyframes ringp{0%{r:19px;opacity:.85}100%{r:34px;opacity:0}}@media (prefers-reduced-motion:reduce){.fing .ring{animation:none}}</style></defs>');
     var nw = NUT + FW * 5 + 10;
-    o.push('<rect x="' + NUT + '" y="' + (TOP - 26) + '" width="' + (nw - NUT) + '" height="' + (GAP * 5 + 52) + '" rx="6" fill="url(#wd)"/>');
-    o.push('<rect x="' + (NUT - 12) + '" y="' + (TOP - 28) + '" width="14" height="' + (GAP * 5 + 56) + '" rx="3" fill="#efe7d2"/>');
-    [3, 5].forEach(function (f) { o.push('<circle cx="' + fx(f) + '" cy="' + (TOP + GAP * 2.5) + '" r="10" fill="#d9cfb6" opacity=".55"/>'); });
-    for (var j = 1; j <= 5; j++) o.push('<rect x="' + (NUT + j * FW - 3) + '" y="' + (TOP - 26) + '" width="6" height="' + (GAP * 5 + 52) + '" fill="url(#fr)"/><text x="' + fx(j) + '" y="' + (H - 6) + '" class="fn" text-anchor="middle">' + j + '</text>');
+    var bh = GAP * 5 + 52, by = TOP - 26;
+    o.push('<rect x="' + NUT + '" y="' + (by + 6) + '" width="' + (nw - NUT) + '" height="' + bh + '" rx="6" fill="#000" opacity=".45" filter="url(#gl)"/>');
+    o.push('<rect x="' + NUT + '" y="' + by + '" width="' + (nw - NUT) + '" height="' + bh + '" rx="6" fill="url(#wd)"/>');
+    o.push('<rect x="' + NUT + '" y="' + by + '" width="' + (nw - NUT) + '" height="' + bh + '" rx="6" fill="#5a341d" filter="url(#grain)" opacity=".9"/>');
+    o.push('<rect x="' + NUT + '" y="' + by + '" width="' + (nw - NUT) + '" height="3" fill="#e8d8b0" opacity=".35"/><rect x="' + NUT + '" y="' + (by + bh - 3) + '" width="' + (nw - NUT) + '" height="3" fill="#e8d8b0" opacity=".25"/>');
+    [3, 5].forEach(function (f) { o.push('<circle cx="' + fx(f) + '" cy="' + (TOP + GAP * 2.5) + '" r="11" fill="url(#pearl)" opacity=".92"/>'); });
+    for (var j = 1; j <= 5; j++) o.push('<rect x="' + (NUT + j * FW - 1) + '" y="' + by + '" width="6" height="' + bh + '" fill="#000" opacity=".35"/><rect x="' + (NUT + j * FW - 3) + '" y="' + by + '" width="6" height="' + bh + '" rx="2" fill="url(#fr)"/><text x="' + fx(j) + '" y="' + (H - 6) + '" class="fn" text-anchor="middle">' + j + '</text>');
+    o.push('<rect x="' + (NUT - 13) + '" y="' + (TOP - 28) + '" width="15" height="' + (GAP * 5 + 56) + '" rx="3" fill="url(#nut)" filter="url(#sh)"/>');
     o.push('<circle cx="' + (nw + 110) + '" cy="' + (TOP + GAP * 2.5) + '" r="128" fill="url(#hole)"/>');
     for (var s = 0; s < 6; s++) {
       var y = sy(s), th = 1.4 + (5 - s) * .55 * -1 + 4.2;
+      o.push('<line x1="' + (NUT - 6) + '" y1="' + (y + 3) + '" x2="' + W + '" y2="' + (y + 3) + '" stroke="#000" stroke-opacity=".45" stroke-width="' + (6.2 - s * .8) + '"/>');
       o.push('<g class="str" data-s="' + s + '"><line class="glow" id="gw' + s + '" x1="' + (NUT - 6) + '" y1="' + y + '" x2="' + W + '" y2="' + y + '" stroke="#f1d47a" stroke-width="' + (th + 8) + '" filter="url(#gl)" opacity="0"/>' +
-        '<path d="M' + (NUT - 6) + ' ' + y + ' L' + W + ' ' + y + '" fill="none" stroke="' + (s < 3 ? '#c9a86a' : '#e9e6df') + '" stroke-width="' + (6 - s * .75) + '" class="sl" id="sl' + s + '"/>' +
+        '<path d="M' + (NUT - 6) + ' ' + y + ' L' + W + ' ' + y + '" fill="none" stroke="' + (s < 3 ? '#c9a15a' : '#e3e6ea') + '" stroke-width="' + (6.2 - s * .8) + '" class="sl" id="sl' + s + '"/>' +
         '<text x="' + (NUT - 34) + '" y="' + (y + 6) + '" class="sn" text-anchor="middle">' + (c.f[s] === null ? '✕' : c.f[s] === 0 ? '○' : SNAME[s]) + '</text></g>');
     }
     if (c.b) { var bs = []; c.g.forEach(function (g, i) { if (g === 1 && c.f[i] === c.b) bs.push(i); }); if (bs.length > 1) o.push('<rect x="' + (fx(c.b) - 15) + '" y="' + (sy(bs[bs.length - 1]) - 18) + '" width="30" height="' + (sy(bs[0]) - sy(bs[bs.length - 1]) + 36) + '" rx="15" class="f1" stroke="#fff" stroke-width="3"/><text x="' + fx(c.b) + '" y="' + (sy(bs[0]) + 46) + '" class="num sm" text-anchor="middle">בארה</text>'); }
-    for (s = 0; s < 6; s++) { var f = c.f[s]; if (!f) continue; if (c.b && c.g[s] === 1 && f === c.b) continue; o.push('<g class="fing"><circle cx="' + fx(f) + '" cy="' + sy(s) + '" r="19" class="f' + c.g[s] + '" stroke="#fff" stroke-width="3"/><text x="' + fx(f) + '" y="' + (sy(s) + 8) + '" class="num" text-anchor="middle">' + c.g[s] + '</text></g>'); }
+    for (s = 0; s < 6; s++) { var f = c.f[s]; if (!f) continue; if (c.b && c.g[s] === 1 && f === c.b) continue; o.push('<g class="fing"><circle class="ring" cx="' + fx(f) + '" cy="' + sy(s) + '" r="19"/><circle cx="' + fx(f) + '" cy="' + sy(s) + '" r="19" class="f' + c.g[s] + '" stroke="#fff" stroke-width="3"/><text x="' + fx(f) + '" y="' + (sy(s) + 8) + '" class="num" text-anchor="middle">' + c.g[s] + '</text></g>'); }
     Object.keys(marks).forEach(function (k) { var y2 = sy(+k), col = marks[k] === 'ok' ? '#37d67a' : '#ff5a4d'; o.push('<line x1="' + (NUT - 6) + '" y1="' + y2 + '" x2="' + W + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="9" opacity=".75" class="hd"/>'); if (marks[k] === 'bad') { var ff = c.f[+k]; o.push('<circle cx="' + (ff ? fx(ff) : NUT - 34) + '" cy="' + y2 + '" r="27" fill="none" stroke="#ff5a4d" stroke-width="5" class="hd pulse2"/>'); } });
     if (heard && heard.note) { var hn = heard.note, hx = hn.f ? fx(hn.f) : NUT - 34; o.push('<circle cx="' + hx + '" cy="' + sy(hn.s) + '" r="22" fill="#37d67a" stroke="#fff" stroke-width="3" class="hd"/><text x="' + hx + '" y="' + (sy(hn.s) + 7) + '" class="num" text-anchor="middle">♪</text>'); }
     if (heard && heard.chord === st.cur) o.push('<rect x="' + NUT + '" y="' + (TOP - 26) + '" width="' + (FW * 5 + 10) + '" height="' + (GAP * 5 + 52) + '" rx="6" fill="none" stroke="#37d67a" stroke-width="5" class="hd"/>');

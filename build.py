@@ -413,6 +413,9 @@ page('tirgul.html', 'תרגול אקורדים לגיטרה עם מיקרופו�
 # sitemap again with the new pages
 # ---------- virtual guitar: play and learn chords (nagen.js) ----------
 NCSS = """<style>
+.how3{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:14px 0 18px}.how3 li{flex:1 1 220px;display:flex;align-items:center;gap:10px;background:#16120c;border:1px solid #3a2f1c;border-radius:12px;padding:10px 14px;font-size:15px;color:#e9e2d2}.how3 b{flex:none;width:30px;height:30px;border-radius:50%;background:#d4af37;color:#111;display:grid;place-items:center;font-weight:800}.how3 em{font-style:normal;color:#f1d47a}
+@media (max-width:700px){.how3{gap:6px;flex-wrap:nowrap;margin:8px 0 12px}.how3 li{flex:1 1 0;flex-direction:column;text-align:center;gap:4px;padding:8px 6px;font-size:12px;line-height:1.3}.how3 b{width:24px;height:24px;font-size:13px}}
+
 .ngn{max-width:1200px;padding-top:18px}.ngn h1{font-size:clamp(1.9rem,4.6vw,3rem);margin-bottom:.15em}.ngn .lead{margin:0 0 16px;color:var(--mut);font-size:1.12rem}
 .hero2{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:end;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.stats b{display:block;font:700 1.6rem "Frank Ruhl Libre",serif;color:var(--gold2)}.stats span{font-size:.85rem;color:var(--mut)}
 .stage{background:radial-gradient(120% 140% at 70% 0%,#2a2117 0%,#141216 55%,#0d0d0f 100%);border:1px solid #3a3226;border-radius:24px;padding:16px;box-shadow:0 30px 80px #0008}
@@ -446,7 +449,7 @@ NFAQ = [('האתר באמת שומע אותי?', 'כן. לוחצים על "🎤 
         ('זה מחליף שיעור?', 'זה מצוין כדי להכיר אקורדים ומקצבים. אבל על גיטרה אמיתית צריך מישהו שיראה את היד – בשביל זה יש שיעור ניסיון עם ערן.'),
         ('השירים מוכרים?', 'לא – כל השירים כאן מקוריים שלנו, נכתבו במיוחד ללימוד.')]
 nb = NCSS + """<article class="wrap art ngn"><p class="crumbs"><a href="/">דף הבית</a> › גיטרה וירטואלית</p>
-<h1 class="h1s">🎸 נגן – והאתר מקשיב לך</h1><p class="lead">לוחצים על 🎤, בוחרים אקורד ומנגנים על הגיטרה שלך. האתר מראה מה ניגנת, מתקן, ואומר כל הכבוד. חינם.</p>
+<h1 class="h1s">🎸 נגן – והאתר מקשיב לך</h1><p class="lead">לוחצים על 🎤, בוחרים אקורד ומנגנים על הגיטרה שלך. האתר מראה מה ניגנת, מתקן, ואומר כל הכבוד. חינם.</p><ol class="how3"><li><b>1</b>לחצו <em>"נגן על הגיטרה שלך"</em> ואשרו מיקרופון</li><li><b>2</b>שימו אצבעות כמו בציור</li><li><b>3</b>פרטו – האתר אומר אם נכון ומתקן</li></ol>
 <nav class="ptabs modes2" role="tablist" aria-label="מה עושים עכשיו"><button type="button" role="tab" data-p="p1" aria-selected="true">🎓 מסלול לימוד</button><button type="button" role="tab" data-p="p2" aria-selected="false">🎸 נגינה חופשית</button><button type="button" role="tab" data-p="p3" aria-selected="false">🎵 שירים</button><button type="button" role="tab" data-p="p4" aria-selected="false">🎼 התקווה</button></nav><section class="stage" aria-label="הגיטרה">
 <div class="micbar"><button type="button" class="btn" id="mic">🎤 נגן על הגיטרה שלך – האתר מקשיב</button><div class="mlv" aria-hidden="true"><i id="mlv"></i></div><button type="button" class="btn ghost" id="tun" aria-pressed="false">🎚 טיונר</button><label class="sens">רגישות <input type="range" id="sens" min="1" max="10" value="6"></label><h2 id="cname" aria-live="polite"></h2></div>
 <div id="tunbox" class="tunbox" hidden><p id="tnote">נגן מיתר אחד פתוח</p><div class="tbar"><i id="tneedle"></i></div><p id="tmsg" role="status" aria-live="polite"></p></div>
