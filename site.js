@@ -10,6 +10,7 @@
     if (!f.n.value.trim() || !f.p.value.trim()) { m.textContent = 'נא למלא שם וטלפון'; return; }
     if (!f.ok.checked) { m.textContent = 'נא לאשר את מדיניות הפרטיות'; return; }
     var t = 'היי ערן, אשמח לשיעור ניסיון 🎸\nשם: ' + f.n.value + '\nטלפון: ' + f.p.value + '\nהשיעור: ' + f.w.value + '\nרמה: ' + f.l.value + (f.m.value.trim() ? '\n' + f.m.value : '');
+    try { fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString(), keepalive: true }); } catch (x) {}
     window.open('https://wa.me/' + PH + '?text=' + encodeURIComponent(t), '_blank', 'noopener'); m.textContent = '✅ נפתח וואטסאפ – רק ללחוץ שליחה';
   });
   // accessibility
