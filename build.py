@@ -31,7 +31,7 @@ HEAD = '''<!DOCTYPE html>
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="/" aria-label="ערן לוי – דף הבית">''' + LOGO + '''<span><b>ערן לוי</b><small>מורה לגיטרה · 30+ שנות ניסיון</small></span></a>
-<nav aria-label="ניווט ראשי"><a href="/#lessons">שיעורים</a><a href="/nagen.html">🎸 נגן עכשיו</a><a href="/efektim.html">🎛 אפקטים</a><a href="/akordim.html">אקורדים</a><a href="/tirgul.html">🎤 תרגול</a><a href="/articles/">מאמרים</a><a href="/videos.html">סרטונים</a><a href="/#faq">שאלות</a><a href="/#contact" class="btn sm">לשיעור ניסיון</a></nav>
+<nav aria-label="ניווט ראשי"><a href="/#lessons">שיעורים</a><a href="/nagen.html">🎸 נגן עכשיו</a><a href="/galeria.html">גלריה</a><a href="/articles/">מאמרים</a><a href="/#faq">שאלות</a><a href="/#contact" class="btn sm">לשיעור ניסיון</a></nav>
 </div></header>
 <main id="main">
 '''
@@ -40,7 +40,7 @@ FOOT = '''</main>
 <p class="fb">''' + LOGO + ''' <b>ערן לוי – מורה לגיטרה</b></p>
 <p>שיעורי גיטרה פרטיים לילדים, נוער ומבוגרים · אקוסטית · חשמלית · קלאסית · גיטרה מזרחית ואתנית</p>
 <p>📍 רמת גן, דקות מתחנת הרכבת · שיעורים גם אונליין</p>
-<nav aria-label="קישורים משפטיים"><a href="/negishut.html">הצהרת נגישות</a> · <a href="/pratiyut.html">מדיניות פרטיות</a> · <a href="/takanon.html">תקנון</a> · <a href="/articles/">מאמרים</a> · <a href="/nagen.html">גיטרה וירטואלית</a> · <a href="/efektim.html">מולטי אפקט</a> · <a href="/tirgul.html">תרגול אקורדים</a> · <a href="/sitemap.xml">מפת אתר</a></nav>
+<nav aria-label="קישורים משפטיים"><a href="/negishut.html">הצהרת נגישות</a> · <a href="/pratiyut.html">מדיניות פרטיות</a> · <a href="/takanon.html">תקנון</a> · <a href="/articles/">מאמרים</a> · <a href="/nagen.html">גיטרה וירטואלית</a> · <a href="/efektim.html">מולטי אפקט</a> · <a href="/tirgul.html">תרגול אקורדים</a> · <a href="/akordim.html">טבלת אקורדים</a> · <a href="/galeria.html">גלריה</a> · <a href="/videos.html">סרטונים</a> · <a href="/sitemap.xml">מפת אתר</a></nav>
 <p class="mut">© <span id="yr"></span> ערן לוי. כל הזכויות שמורות.</p>
 </div></footer>
 <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="שליחת הודעת וואטסאפ לערן"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.7 5.9 5.2c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg><span>וואטסאפ</span></a>
@@ -170,27 +170,25 @@ FAQ = [('צריך ניסיון קודם?', 'לא. רוב התלמידים מתח
        ('צריך גיטרה לפני השיעור הראשון?', 'לא חובה. אשמח לעזור לבחור גיטרה מתאימה.'),
        ('יש שיעורים אונליין?', 'כן, שיעורים בשיחת וידאו לכל מי שלא נוח לו להגיע.'),
        ('איך מתאמים שיעור ניסיון?', 'בלחיצה על כפתור הוואטסאפ או בטופס שבתחתית העמוד.')]
-home = '''<section class="hero" style="background-image:linear-gradient(90deg,rgba(13,13,15,.15),rgba(13,13,15,.92) 55%),url(/hero.jpg)"><div class="wrap hero-in">
-<div class="hero-txt"><p class="kicker">שיעור אישי פרטני 1:1 · מאפס למאה</p>
+home = '''<section class="hero hero2"><div class="wrap hero-in">
+<div class="hero-txt"><p class="kicker">שיעור אישי 1:1 · רמת גן ואונליין</p>
 <h1>ללמוד גיטרה<br><span>עם מי שחי את הבמה</span></h1>
-<p class="lead">ערן לוי – מוזיקאי ומורה לגיטרה עם מעל 30 שנות ניסיון, הגיטריסט של Darwish Guitar. שיעור אישי, פרטני, אחד על אחד – מהאקורד הראשון ועד במה. לילדים, נוער ומבוגרים: אקוסטית, חשמלית, קלאסית וגיטרה מזרחית.</p>
-<div class="row"><a class="btn" href="#contact">לשיעור ניסיון</a><a class="btn ghost" href="/nagen.html">🎸 לנגן עכשיו בחינם</a></div>
-<p class="loc">📍 רמת גן, דקות מתחנת הרכבת · וגם אונליין</p>
-<ul class="stats"><li><b>30+</b><span>שנים על הבמה</span></li><li><b>7</b><span>אלבומים וסינגלים מקוריים</span></li><li><b>1:1</b><span>שיעור אישי</span></li></ul></div>
-
+<p class="lead">ערן לוי, הגיטריסט של Darwish Guitar – 30 שנה על הבמה. שיעורים פרטיים לילדים, נוער ומבוגרים.</p>
+<div class="row"><a class="btn" href="#contact">לשיעור ניסיון</a><a class="btn ghost" href="/nagen.html">🎸 לנגן עכשיו בחינם</a></div></div>
+<figure class="hero-ph"><img src="/gal/hero-eran.webp" alt="ערן לוי מנגן בגיטרה" width="640" height="640" fetchpriority="high"></figure>
 </div></section>
 <section id="lessons" class="wrap sec"><h2 class="h">מסלולי לימוד</h2><p class="sub">כל תלמיד מקבל תוכנית משלו – לפי הגיל, הרמה והמוזיקה שהוא אוהב.</p><div class="cards">''' + \
 ''.join('<div class="card"><div class="ic" aria-hidden="true">' + i + '</div><h3>' + t + '</h3><p>' + d + '</p></div>' for i, t, d in LESSONS) + '''</div></section>
-<section class="wrap sec"><div class="cta" style="margin:0 0 18px"><h2>🎸 גיטרה וירטואלית – מנגנים כבר עכשיו</h2><p>21 אקורדים, מספרי אצבעות, מקצבים ושירים מקוריים שמחכים לך. עם העכבר, המקלדת או בטלפון. חינם.</p><a class="btn" href="/nagen.html">לנגן עכשיו</a></div><div class="cta" style="margin:0"><h2>🎤 האתר מקשיב לך מנגן – ומתקן</h2><p>8 אקורדים, אצבעות ממוספרות, והמיקרופון אומר מה נכון ומה לתקן. חינם, בלי הרשמה.</p><a class="btn" href="/tirgul.html">להתחיל לתרגל</a></div></section>
+<section class="wrap sec"><div class="cta"><h2>מתרגלים בבית – בחינם</h2><p>גיטרה וירטואלית, ומיקרופון שמקשיב ומתקן.</p><div class="row" style="justify-content:center"><a class="btn" href="/nagen.html">🎸 לנגן עכשיו</a><a class="btn ghost" href="/tirgul.html">🎤 לתרגל עם מיקרופון</a></div></div></section>
 <section id="about" class="sec dark"><div class="wrap two"><div><h2 class="h">על ערן</h2>
 <p>ערן לוי מנגן ומופיע כבר יותר מ-30 שנה, עם אהבה מיוחדת למוזיקה אינסטרומנטלית אתנית ולצליל של המזרח. את הניסיון הזה, מהבמה ומהאולפן, הוא מביא לכל שיעור.</p>
 <p>השיטה פשוטה: מתחילים מהמוזיקה שאתם אוהבים, מתקדמים בצעדים קטנים ובטוחים, ונהנים מכל שלב. בלי לחץ, בלי שיעורי בית מתישים – עם הרבה סבלנות וחיוך.</p>
 <a class="btn" href="#contact">בואו נכיר</a></div>
 <ul class="why"><li><b>ניסיון של 30+ שנה</b> על הבמה ובהוראה</li><li><b>תוכנית אישית</b> לכל תלמיד</li><li><b>לומדים דרך שירים</b> שאתם אוהבים</li><li><b>כל הסגנונות</b> – מפופ ורוק ועד מזרחית</li><li><b>אונליין או פנים מול פנים</b></li></ul></div></section>
 <section class="wrap sec"><h2 class="h">ערן על הבמה – Darwish Guitar</h2><p class="sub">מוזיקה אינסטרומנטלית ים-תיכונית ולבנטינית מקורית: גיטרה, כינור ודרבוקה. זה הניסיון שמגיע לכל שיעור.</p>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3v4-teMgSpE" title="Darwish Guitar – Tuti (Official Video)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="gstrip">''' + ''.join('<a href="/galeria.html"><img src="/gal/eran-' + str(k) + '.webp" alt="ערן לוי בהופעה" loading="lazy"></a>' for k in (2,4,5,9,11,1)) + '''</div><p class="center"><a class="btn ghost" href="/galeria.html">לגלריה ולסרטונים</a></p>
 <p class="plat"><a href="https://open.spotify.com/artist/2fUi7XJvG6TqqH43yYyitR" rel="noopener" target="_blank">Spotify</a><a href="https://music.apple.com/gr/artist/darwish-guitar/1749253350" rel="noopener" target="_blank">Apple Music</a><a href="https://www.youtube.com/@DarwishGuitar" rel="noopener" target="_blank">YouTube</a><a href="https://www.instagram.com/darwishguitar" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@darwish.guitar" rel="noopener" target="_blank">TikTok</a><a href="https://www.darwishguitar.com/" rel="noopener" target="_blank">darwishguitar.com</a></p></section>
-<section id="where" class="wrap sec"><h2 class="h">איפה לומדים</h2><p class="sub">השיעורים מתקיימים ברמת גן, דקות הליכה מתחנת הרכבת – נוח להגיע מכל גוש דן. מי שרחוק יכול ללמוד אונליין.</p><div class="video" style="margin-bottom:24px"><iframe src="https://www.google.com/maps?q=%D7%A8%D7%9E%D7%AA+%D7%92%D7%9F&z=13&output=embed" title="מפה – רמת גן" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="cities">''' + ''.join('<a href="/' + c + '.html">שיעורי גיטרה ב' + n + '</a>' for c, n, *_ in CITIES) + '''</div></section>
+<section id="where" class="wrap sec"><h2 class="h">איפה לומדים</h2><p class="sub">השיעורים מתקיימים ברמת גן, דקות הליכה מתחנת הרכבת – נוח להגיע מכל גוש דן. מי שרחוק יכול ללמוד אונליין.</p><div class="video" style="margin-bottom:24px"><iframe src="https://www.google.com/maps?q=%D7%A8%D7%9E%D7%AA+%D7%92%D7%9F&z=13&output=embed" title="מפה – רמת גן" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><details class="citiesD"><summary>שיעורי גיטרה לפי עיר</summary><div class="cities">''' + ''.join('<a href="/' + c + '.html">שיעורי גיטרה ב' + n + '</a>' for c, n, *_ in CITIES) + '''</div></details></section>
 <section class="wrap sec"><h2 class="h">מהמאמרים</h2><div class="cards">''' + \
 ''.join('<a class="card" href="/articles/' + s + '.html"><h3>' + t + '</h3><p>' + d + '</p><span>לקריאה ←</span></a>' for s, t, d, *_ in ARTS[:3]) + '''</div><p class="center"><a class="btn ghost" href="/articles/">לכל המאמרים</a></p></section>
 <section id="faq" class="wrap sec"><h2 class="h">שאלות נפוצות</h2>''' + ''.join('<details><summary>' + q + '</summary><p>' + a + '</p></details>' for q, a in FAQ) + '''</section>
@@ -210,6 +208,21 @@ ld = [{'@context': 'https://schema.org', '@type': ['Person'], 'name': 'ערן ל
       {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': DOMAIN + '/', 'inLanguage': 'he-IL'}]
 page('index.html', 'מורה לגיטרה ברמת גן – ערן לוי | שיעורי גיטרה פרטיים', 'שיעורי גיטרה פרטיים ברמת גן ובגוש דן עם ערן לוי: מתחילים, ילדים, מבוגרים, חשמלית, קלאסית וגיטרה מזרחית. מעל 30 שנות ניסיון. שיעור ניסיון בוואטסאפ.', home, ld)
 
+# ---------- gallery ----------
+GAL_ALT = ['ערן לוי מנגן על הבמה', 'ערן לוי – גיטרה אקוסטית מקרוב', 'ערן לוי בהופעה בחצר', 'ערן לוי וכנרת בהופעה', 'ערן לוי באולפן', 'ערן לוי שר בהופעה',
+           'Darwish Guitar בהופעה מול קהל', 'Darwish Guitar על הבמה', 'הופעה בגג – גיטרה ודרבוקה', 'ערן לוי בהופעה בערב', 'הופעה חיה – Darwish Guitar', 'הרכב Darwish Guitar בהופעה']
+GAL_VID = [('clip1', 'גיטרה ודרבוקה – הופעה חיה'), ('clip2', 'Darwish Guitar – לייב'), ('clip3', 'הופעה בחוץ'), ('clip4', 'על הבמה')]
+gal = ('<section class="wrap sec"><p class="crumbs"><a href="/">דף הבית</a> › גלריה</p><h1 class="h">גלריה – ערן לוי על הבמה</h1>'
+  '<p class="sub">רגעים מהופעות, מהאולפן ומהשיעורים. לחיצה על תמונה פותחת אותה בגדול.</p><div class="galg">' +
+  ''.join('<button type="button" data-full="/gal/eran-' + str(k+1) + '.webp"><img src="/gal/eran-' + str(k+1) + '.webp" alt="' + a + '" loading="lazy"></button>' for k, a in enumerate(GAL_ALT)) +
+  '</div><h2 class="h" style="margin-top:40px">וידאו מהופעות</h2><div class="galv">' +
+  ''.join('<video src="https://www.darwishguitar.com/' + c + '.mp4#t=0.5" poster="https://www.darwishguitar.com/' + c + '-poster.jpg" controls playsinline preload="none" aria-label="' + t + '"></video>' for c, t in GAL_VID) +
+  '</div><p class="center" style="margin-top:22px"><a class="btn ghost" href="/videos.html">לכל הסרטונים</a> <a class="btn" href="/#contact">לשיעור ניסיון</a></p></section>'
+  '<div class="lb" id="lb" hidden role="dialog" aria-label="תמונה בגדול"><button type="button" aria-label="סגירה">✕</button><img alt=""></div>'
+  '<script>(function(){var lb=document.getElementById("lb"),im=lb.querySelector("img");document.querySelectorAll(".galg button").forEach(function(b){b.addEventListener("click",function(){im.src=b.dataset.full;im.alt=b.querySelector("img").alt;lb.hidden=false;});});lb.addEventListener("click",function(){lb.hidden=true;});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.hidden=true;});})();</script>')
+page('galeria.html', 'גלריה – ערן לוי, מורה לגיטרה | תמונות ווידאו מהופעות', 'תמונות ווידאו של ערן לוי, מורה לגיטרה ברמת גן והגיטריסט של Darwish Guitar – מהופעות, מהאולפן ומהשיעורים.', gal,
+     [{'@context': 'https://schema.org', '@type': 'ImageGallery', 'name': 'גלריה – ערן לוי', 'url': DOMAIN + '/galeria.html', 'image': [DOMAIN + '/gal/eran-' + str(k) + '.webp' for k in range(1, 13)]}])
+
 # ---------- legal ----------
 LEGAL = {
  'negishut.html': ('הצהרת נגישות', '''<p>אנו רואים חשיבות רבה במתן שירות שוויוני לכל אדם, ופועלים להנגשת האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
@@ -217,7 +230,7 @@ LEGAL = {
 <h2>הסתייגות</h2><p>אנו ממשיכים לשפר את נגישות האתר. ייתכן שחלקים מסוימים, בעיקר תכנים של צד שלישי, עדיין אינם נגישים במלואם.</p>
 <h2>פנייה בנושא נגישות</h2><p>נתקלתם בבעיה? נשמח לשמוע ולתקן. פנו אלינו בוואטסאפ דרך הכפתור באתר, ונחזור אליכם בהקדם.</p><p>תאריך עדכון ההצהרה: ''' + TODAY + '</p>'),
  'pratiyut.html': ('מדיניות פרטיות', '''<p>הפרטיות שלכם חשובה לנו. מסמך זה מסביר אילו פרטים נאספים באתר ולשם מה.</p><p><b>מיקרופון בדף התרגול:</b> הצליל מנותח בתוך הדפדפן שלכם בלבד, רק אחרי שאישרתם. הוא לא מוקלט, לא נשמר ולא נשלח לאף אחד. ההתקדמות בתרגול נשמרת רק במכשיר שלכם.</p>
-<h2>איזה מידע נאסף</h2><p>כשאתם ממלאים את טופס יצירת הקשר, הפרטים (שם, טלפון והודעה) אינם נשמרים באתר – הם מועברים ישירות להודעת וואטסאפ שאתם שולחים בעצמכם.</p>
+<h2>איזה מידע נאסף</h2><p>כשאתם ממלאים את טופס יצירת הקשר, הפרטים (שם, טלפון והודעה) נשמרים בשירות הטפסים של ספק האחסון (Netlify) כדי שלא תאבד פנייה, ובמקביל נפתחת הודעת וואטסאפ שאתם שולחים בעצמכם. הפרטים משמשים רק לחזרה אליכם.</p>
 <h2>סטטיסטיקה ועוגיות</h2><p>האתר עשוי להשתמש בכלי סטטיסטיקה (כגון Google Analytics) לצורך שיפור האתר. הכלים אוספים מידע אנונימי על השימוש. ניתן לחסום עוגיות בהגדרות הדפדפן.</p>
 <h2>שימוש במידע</h2><p>המידע משמש אך ורק לחזרה אליכם בנוגע לשיעורים. לא נעביר את פרטיכם לצד שלישי ולא נשלח דיוור ללא הסכמתכם.</p>
 <h2>זכויותיכם</h2><p>ניתן לבקש לעיין במידע עליכם, לתקנו או למחוק אותו – בפנייה בוואטסאפ.</p><p>עודכן: ''' + TODAY + '</p>'),
@@ -513,6 +526,6 @@ EB = "<style>"+'\n.gfx{--bg:#0d0d0f;--card:#17171b;--line:#2a2a30;--fg:#f2f2f2;-
 page('efektim.html', 'מולטי אפקט לגיטרה אונליין בחינם | ערן לוי', 'מולטי אפקט לגיטרה חשמלית בדפדפן: דיסטורשן, דיליי, ריוורב, כורוס ועוד, 9 סאונדים מוכנים. מחברים Guitar Link ומנגנים – חינם.', EB,
      [{'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'מולטי אפקט לגיטרה – ערן לוי', 'inLanguage': 'he-IL', 'applicationCategory': 'MusicApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'ILS'}, 'url': DOMAIN + '/efektim.html'}])
 
-urls = [('/', '1.0'), ('/nagen.html', '0.95'), ('/efektim.html', '0.85'), ('/tirgul.html', '0.9'), ('/akordim.html', '0.8'), ('/videos.html', '0.6'), ('/card.html', '0.4'), ('/articles/', '0.8')] + [('/articles/' + s + '.html', '0.7') for s, *_ in ARTS] + [('/' + c + '.html', '0.6') for c, *_ in CITIES] + [('/negishut.html', '0.3'), ('/pratiyut.html', '0.3'), ('/takanon.html', '0.3')]
+urls = [('/', '1.0'), ('/nagen.html', '0.95'), ('/efektim.html', '0.85'), ('/tirgul.html', '0.9'), ('/akordim.html', '0.8'), ('/videos.html', '0.6'), ('/galeria.html', '0.7'), ('/card.html', '0.4'), ('/articles/', '0.8')] + [('/articles/' + s + '.html', '0.7') for s, *_ in ARTS] + [('/' + c + '.html', '0.6') for c, *_ in CITIES] + [('/negishut.html', '0.3'), ('/pratiyut.html', '0.3'), ('/takanon.html', '0.3')]
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>' + DOMAIN + u + '</loc><lastmod>' + TODAY + '</lastmod><priority>' + p + '</priority></url>\n' for u, p in urls) + '</urlset>\n')
 print('extras ok', len(urls))
